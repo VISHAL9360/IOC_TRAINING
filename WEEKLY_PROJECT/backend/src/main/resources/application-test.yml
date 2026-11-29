@@ -1,0 +1,28 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:srms_test;MODE=MySQL;DB_CLOSE_DELAY=-1;DATABASE_TO_UPPER=false
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+  flyway:
+    enabled: false
+  task:
+    scheduling:
+      enabled: false
+
+app:
+  jwt:
+    secret: test-only-srms-secret-key-with-sufficient-entropy-for-hmac-sha256
+    access-expiration-ms: 900000
+    refresh-expiration-ms: 604800000
+  cookie:
+    secure: false
+    same-site: Lax
+  storage:
+    upload-dir: ./target/test-uploads
